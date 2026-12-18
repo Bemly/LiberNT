@@ -168,6 +168,7 @@ list(APPEND SOURCE
     ../crt/ldexp.c
     _wcsnicoll_l.c
     gmtime32.c
+    gamma_fp.c
     heap_alloc.c
     heap_resize.c
     heap_aligned_alloc.c
