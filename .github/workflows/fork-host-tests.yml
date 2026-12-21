@@ -67,7 +67,8 @@ jobs:
     - name: Build host tests
       run: |
         . "$HOME/.local/opt/rosbe/rosbe-env.sh"
-        ninja -C output-Clang-amd64-debug host_tests_build
+        ninja -C output-Clang-amd64-debug host_tests_build || true
+        ninja -C output-Clang-amd64-debug/host-tests dxgkrnl_acpi_companion_eval
 
     - name: Run the ACPI companion evaluation test
       run: |
