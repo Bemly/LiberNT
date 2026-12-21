@@ -59,6 +59,11 @@ jobs:
         . "$HOME/.local/opt/rosbe/rosbe-env.sh"
         ./configure.sh --clang -DMESA_SOFTGPU_D3D=ON -DBOOTLOADER_DEBUG_PORT=FILE -DENABLE_RDPSERVER=ON -DRDPSERVER_FROM_SOURCE=ON -a amd64 -DREACTOS_TARGET_NT=0xA00 -DENABLE_CCACHE=1 -DHOST_TEST_C_COMPILER=/usr/bin/gcc
 
+    - name: Generate the SDK message headers
+      run: |
+        . "$HOME/.local/opt/rosbe/rosbe-env.sh"
+        ninja -C output-Clang-amd64-debug xdk bugcodes errcodes net_msg neteventmsg netmsgmsg ntiologc ntstatus pciclass bootmsg sacmsg
+
     - name: Build host tests
       run: |
         . "$HOME/.local/opt/rosbe/rosbe-env.sh"
